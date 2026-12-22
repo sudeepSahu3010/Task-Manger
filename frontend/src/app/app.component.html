@@ -1,0 +1,26 @@
+<main class="page">
+  <section class="card">
+    <header><p class="eyebrow">Simple Task Manager</p><p class="muted">Create tasks and keep your work organized.</p></header>
+    <form [formGroup]="taskForm" (ngSubmit)="submit()" novalidate>
+      <label>Title <span>*</span><input formControlName="title" placeholder="e.g. Prepare project documentation" /></label>
+      @if (taskForm.controls.title.touched && taskForm.controls.title.invalid) { <small class="field-error">Title is required.</small> }
+      <label>Description <small>optional</small><textarea formControlName="description" rows="4" placeholder="Add some context..."></textarea></label>
+      <button type="submit" [disabled]="loading">{{ loading ? 'Adding…' : 'Add task' }}</button>
+    </form>
+    @if (error) { <div class="error" role="alert">{{ error }}</div> }
+  </section>
+  <section class="tasks"><div class="section-title"><h2>Tasks</h2><span>{{ tasks.length }}</span></div>
+    @if (!tasks.length) { <div class="empty">No tasks yet. Add your first task above.</div> }
+    @for (task of tasks; track task.id) { 
+      <article class="task"><div><h3>{{ task.title }}</h3>@if (task.description) {<p>{{ task.description }}</p>}</div>
+        <time>{{ task.createdAt | date:'medium' }}</time>
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="deleteTask(task.id)">
+          Delete
+        </button>
+      </article> 
+    }
+  </section>
+</main>
